@@ -1,101 +1,73 @@
-# ai-skills: Claude Code plugins
+# jobpilot: auto-apply to jobs with Claude
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-blue)
 
-Add-ons for [Claude Code](https://claude.com/claude-code). Install one with a single command.
+**Give it your resume once. It finds the job, fills in the form, and shows you every answer before sending.** You say yes or no. It never submits on its own, and each application is faster than the last.
 
-## jobpilot: auto-apply to jobs with Claude, you approve every one
+![jobpilot demo](docs/media/demo.gif)
 
-A Claude Code plugin that fills in your job applications. You give it your resume once. It finds jobs on the sites you choose, fills in the application forms in your own Chrome, and shows you everything before sending. **You say yes or no. It never submits on its own.**
+*Illustration of a real run, redrawn with made-up data (Jane Doe, a fictional company).*
 
-**Install (two lines in your terminal, then start a new Claude Code session):**
+| 1. It fills in the form | 2. You review every answer | 3. It tracks everything |
+|---|---|---|
+| ![Filling the form](docs/media/filling.png) | ![Final review](docs/media/review.png) | ![Tracker](docs/media/tracker.png) |
+
+## How it learns
+
+![How jobpilot learns](docs/media/how-it-learns.png)
+
+## Set up (copy and paste)
+
+**1. Install Claude Code** (needs a paid Claude plan). Open a terminal, paste one line, then open a **new** terminal, run `claude` and sign in.
+
+| macOS / Linux | Windows (PowerShell) |
+|---|---|
+| `curl -fsSL https://claude.ai/install.sh \| bash` | `irm https://claude.ai/install.ps1 \| iex` |
+
+**2. Add Chrome.** Install [Google Chrome](https://www.google.com/chrome/) and the [Claude in Chrome](https://claude.com/claude-in-chrome) extension, and sign in to your job sites there.
+
+**3. Install jobpilot** (needs Git: `git --version`; if missing, macOS `xcode-select --install`, Windows `winget install Git.Git`).
 
 ```
 claude plugin marketplace add tanmay-delhikar/ai-skills
 claude plugin install jobpilot@tanmay-skills
 ```
 
-Then run `/jobpilot:start`. [Full steps below.](#get-started)
-
-**A real run** (setup, picking a job, the form filled in automatically, and the final review where you say yes or no):
-
-![A real jobpilot run, from setup to the final review](docs/media/real-run.gif)
-
-**Keeping track** (a simple page lists every application and when to follow up):
-
-![The tracker page](docs/media/tracker.png)
-
-*The recording is a real run with a made-up person ("Jane Doe") and a fictional company and form. It stops at the final review and nothing is sent. The tracker screenshot is built from sample rows by the plugin's own script.*
-
-## Get started
-
-### Step 1. What you need
-- A computer with [Claude Code](https://claude.com/claude-code) (needs a paid Claude plan). The plugin only works in Claude Code on your own computer, not in the Claude website or cloud sessions.
-- Google Chrome with the [Claude in Chrome](https://claude.com/claude-in-chrome) extension, signed in to the job sites you want to use. jobpilot never types your passwords.
-- Git (used to download the plugin). Check with `git --version`.
-
-Optional: Python 3 (for the tracker page) and LaTeX (only if your resume is a `.tex` file). Skip both if unsure.
-
-### Step 2. Install
-Run these two lines in your terminal, then start a **new** Claude Code session:
+**4. Start applying.** In a new folder, start Claude Code and run two commands:
 
 ```
-claude plugin marketplace add tanmay-delhikar/ai-skills
-claude plugin install jobpilot@tanmay-skills
+mkdir ~/job-search && cd ~/job-search && claude
 ```
 
-Typing `/jobpilot:` should now list the commands. To update later: `claude plugin marketplace update tanmay-skills`, then `claude plugin update jobpilot@tanmay-skills`.
+1. `/jobpilot:start`: give it your resume and confirm a few answers.
+2. `/jobpilot:apply-job`: it fills in the form. Say **yes** to send or **no** to change something.
 
-### Step 3. Your first application
-1. Make a folder for your job search and start Claude Code in it: `mkdir ~/job-search && cd ~/job-search && claude`
-2. Run `/jobpilot:start` and give it your resume. It fills in your details for you to confirm and asks a few extra questions.
-3. Run `/jobpilot:apply-job`. Pick one of the five jobs it shows. It fills in the form.
-4. At the final review, read the answers (guesses are flagged). Say **yes** to send, or **no** and what to change.
+More: `/jobpilot:batch` (several jobs, one review) and `/jobpilot:status` (what's due; `status page` builds a tracker page).
 
-Try one application first. When it feels right, `/jobpilot:batch` does several at once.
+<details>
+<summary><b>Optional:</b> tracker page (Python) and tailored LaTeX resumes</summary>
 
-## Using jobpilot
+Skip both if unsure. A PDF resume works without them.
 
-### Commands
+**Tracker page** needs Python 3: macOS `brew install python`, Debian/Ubuntu `sudo apt install -y python3`, Windows `winget install Python.Python.3.12`.
 
-| Command | What it does |
-|---|---|
-| `/jobpilot:start` | First-time setup. Also `start answers`, `start prefs` and `start check` to redo answers, change preferences or check everything works. |
-| `/jobpilot:apply-job [job link]` | Apply to one job, from search (or your link) to the final review. |
-| `/jobpilot:batch` | Apply to several jobs, with one review at the end. |
-| `/jobpilot:status` | See what is pending or due. `status page` builds the tracker page. |
+**LaTeX** is only for `.tex` resumes (macOS/Linux; on Windows use WSL). Paste, then open a new terminal and paste the second line:
 
-## Good to know
+```
+curl -sL "https://tinytex.yihui.org/install-bin-unix.sh" | sh
+tlmgr install psnfss enumitem titlesec needspace microtype
+```
 
-### Safety
-- It **never sends** an application without your yes.
-- It **never** creates accounts, types passwords or enters verification codes.
-- It **never makes up facts.** Answers come from your saved answers, your resume or you.
-- It slows down on purpose: at most 5 applications per session, at least 3 minutes apart. Job sites restrict automated applying, so you are responsible for following their rules.
+Linux first needs `sudo apt install -y perl xz-utils`. Check with `pdflatex --version`.
+</details>
 
-### Your data
-Everything personal stays on your computer, in a `jobpilot/` folder inside your job-search folder. Never share that folder. If you keep the job-search folder in git, add `jobpilot/` to `.gitignore`. The tracker is a file called `tracker.csv`, plus an optional `tracker.html` page. Settings live in `config.yml` ([example](plugins/jobpilot/templates/config.example.yml)).
+## Safety
 
-## Help
+It never sends without your yes, never makes up facts, and never types passwords or creates accounts. It stops at 5 applications per session, 3 minutes apart. Job sites restrict automation, so follow their rules. Your data stays on your computer in a `jobpilot/` folder.
 
-### Troubleshooting
+## Need help?
 
-| Problem | Fix |
-|---|---|
-| `/jobpilot:` shows nothing | Start a new Claude Code session on your own computer. Run `claude plugin list` to check the plugin is on. |
-| Installing the plugin fails | Check your internet connection and that `git --version` works, then try again. |
-| It can't use Chrome | Install the Claude in Chrome extension, then run `/jobpilot:start check`. |
-| It keeps asking the same question | Run `/jobpilot:start answers`, or say yes when it offers to save an answer. |
-| No tracker page | Install Python 3, or ask Claude to build it when you run `/jobpilot:status page`. |
-| LaTeX resume fails to build | Set the resume mode to `pdf` in `config.yml`, or see the [LaTeX notes](plugins/jobpilot/latex). |
+Nothing shows up after `/jobpilot:`? Start a new session and check `claude plugin list`. Chrome not working? Run `/jobpilot:start check`. More fixes and options (LaTeX resumes, settings): [plugin guide](plugins/jobpilot).
 
-To remove it: `claude plugin uninstall jobpilot@tanmay-skills`. Your `jobpilot/` folder stays.
-
----
-
-## Adding a plugin to this marketplace
-Create `plugins/<name>/` with `.claude-plugin/plugin.json` and a `skills/` folder, then add it to `.claude-plugin/marketplace.json`. The marketplace name must not be `agent-skills` or another reserved name.
-
-## License
-MIT, see [LICENSE](LICENSE).
+MIT license. Remove with `claude plugin uninstall jobpilot@tanmay-skills`.
