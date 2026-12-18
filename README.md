@@ -6,23 +6,15 @@ Add-ons for [Claude Code](https://claude.com/claude-code). Install one with a si
 
 You give it your resume once. It finds jobs on the sites you choose, fills in the application forms in your own Chrome, and shows you everything before sending. **You say yes or no. It never submits on its own.**
 
-**Setting it up** (it asks your questions once, so later applications need less from you):
+**A real run** (setup, picking a job, the form filled in automatically, and the final review where you say yes or no):
 
-![Setting up jobpilot](docs/media/setup.gif)
-
-**Applying to a job** (pick a job, review the answers, say yes):
-
-![Applying to a job](docs/media/apply.gif)
-
-**Filling in a form** (it fills each field from your saved answers, flags guesses in orange, and waits for your yes):
-
-![jobpilot filling an application form](docs/media/fill-form.gif)
+![A real jobpilot run, from setup to the final review](docs/media/real-run.gif)
 
 **Keeping track** (a simple page lists every application and when to follow up):
 
 ![The tracker page](docs/media/tracker.png)
 
-*The demos above are illustrations with made-up sample data (a fictional "Jane Doe" and fictional companies; the form is a mock page, `docs/media/sample-form.html`). No real personal details appear.*
+*The recording is a real run with a made-up person ("Jane Doe") and a fictional company and form. It stops at the final review and nothing is sent. The tracker screenshot is built from sample rows by the plugin's own script.*
 
 ## Get started
 
