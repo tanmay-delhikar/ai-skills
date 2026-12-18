@@ -9,6 +9,10 @@ A [Claude Code](https://claude.com/claude-code) plugin that fills in job applica
 
 *Illustration of a real run, redrawn with made-up data (Jane Doe, a fictional company).*
 
+| 1. It fills in the form | 2. You review every answer | 3. It tracks everything |
+|---|---|---|
+| ![Filling the form](docs/media/filling.png) | ![Final review](docs/media/review.png) | ![Tracker](docs/media/tracker.png) |
+
 ## Set up
 
 **You need:** Claude Code on your own computer (paid Claude plan), Google Chrome with the [Claude in Chrome](https://claude.com/claude-in-chrome) extension signed in to your job sites, and Git. Optional: Python 3 (tracker page), LaTeX (`.tex` resumes).
