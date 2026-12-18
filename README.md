@@ -1,10 +1,22 @@
-# ai-skills
+# ai-skills: Claude Code plugins
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-blue)
 
 Add-ons for [Claude Code](https://claude.com/claude-code). Install one with a single command.
 
-## jobpilot: let Claude fill in your job applications
+## jobpilot: auto-apply to jobs with Claude, you approve every one
 
-You give it your resume once. It finds jobs on the sites you choose, fills in the application forms in your own Chrome, and shows you everything before sending. **You say yes or no. It never submits on its own.**
+A Claude Code plugin that fills in your job applications. You give it your resume once. It finds jobs on the sites you choose, fills in the application forms in your own Chrome, and shows you everything before sending. **You say yes or no. It never submits on its own.**
+
+**Install (two lines in your terminal, then start a new Claude Code session):**
+
+```
+claude plugin marketplace add tanmay-delhikar/ai-skills
+claude plugin install jobpilot@tanmay-skills
+```
+
+Then run `/jobpilot:start`. [Full steps below.](#get-started)
 
 **A real run** (setup, picking a job, the form filled in automatically, and the final review where you say yes or no):
 
