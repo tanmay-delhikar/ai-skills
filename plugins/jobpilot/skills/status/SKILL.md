@@ -1,7 +1,6 @@
 ---
 name: status
 description: Dashboard of your applications from the jobpilot tracker: applied, pending, skipped and why, follow-ups due, interviews.
-disable-model-invocation: true
 argument-hint: "[page | company or status filter]"
 ---
 
