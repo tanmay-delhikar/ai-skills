@@ -1,7 +1,6 @@
 ---
 name: apply-job
 description: Find one job listing that fits your profile, evaluate the fit, tailor the resume, and fill its application in Chrome as a supervised run. Submits only when you say so.
-disable-model-invocation: true
 argument-hint: "[job URL]"
 ---
 
@@ -12,7 +11,7 @@ One **supervised run** = one application, end to end, in the user's own Chrome w
 If `jobpilot/config.yml` is missing, or the answer bank still has TBD in `full-name`, `email` or `phone`, stop and tell the user to run `/jobpilot:start`.
 
 **Guardrails** (each needs the user's explicit word for this application, every time):
-- Submit only after the user says "submit".
+- Submit only after the user says "submit" in this conversation. When Claude started this run on its own (not typed by the user), the same rule holds: never infer consent from the request to "apply", and never submit on a standing or earlier approval.
 - Account creation, passwords, verification codes and sign-ins are the user's: stop and let them do it in the tab.
 - Consent and privacy checkboxes are the user's to tick, or to tell you "accept".
 - Answers come from the answer bank, the resume, or the user. No source = stop and ask. Never claim a skill, credential, language level, visa or residency the user lacks, even on a poor-match listing.

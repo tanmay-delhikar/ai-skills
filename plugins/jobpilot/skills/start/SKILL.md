@@ -1,7 +1,6 @@
 ---
 name: start
 description: First run and upkeep for jobpilot. Creates your workspace, reads your resume, pre-fills your answers so you only confirm, and checks that everything works. Also `start answers [entry]`, `start prefs`, `start check`.
-disable-model-invocation: true
 argument-hint: "[answers [entry] | prefs | check]"
 ---
 

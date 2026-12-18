@@ -1,7 +1,6 @@
 ---
 name: batch
 description: Apply to several listings in one sitting: shortlist, tick the ones you want, fill them one after another, then one review and "submit all" with enforced gaps between submissions.
-disable-model-invocation: true
 argument-hint: ""
 ---
 

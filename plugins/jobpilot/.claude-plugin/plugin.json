@@ -1,6 +1,6 @@
 {
   "name": "jobpilot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Supervised job applications in your own Chrome: search, shortlist, evaluate fit, tailor the resume, fill the form, track the result.",
   "license": "MIT",
   "keywords": [
