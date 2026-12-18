@@ -17,21 +17,50 @@
 
 ![How jobpilot learns](docs/media/how-it-learns.png)
 
-## Set up in 2 minutes
+## Set up (copy and paste)
 
-You need [Claude Code](https://claude.com/claude-code) (paid plan) and Chrome with the [Claude in Chrome](https://claude.com/claude-in-chrome) extension, signed in to your job sites. Then:
+**1. Install Claude Code** (needs a paid Claude plan). Open a terminal, paste one line, then open a **new** terminal, run `claude` and sign in.
+
+| macOS / Linux | Windows (PowerShell) |
+|---|---|
+| `curl -fsSL https://claude.ai/install.sh \| bash` | `irm https://claude.ai/install.ps1 \| iex` |
+
+**2. Add Chrome.** Install [Google Chrome](https://www.google.com/chrome/) and the [Claude in Chrome](https://claude.com/claude-in-chrome) extension, and sign in to your job sites there.
+
+**3. Install jobpilot** (needs Git: `git --version`; if missing, macOS `xcode-select --install`, Windows `winget install Git.Git`).
 
 ```
 claude plugin marketplace add tanmay-delhikar/ai-skills
 claude plugin install jobpilot@tanmay-skills
 ```
 
-Start a new Claude Code session in a new folder (`mkdir ~/job-search && cd ~/job-search && claude`) and run:
+**4. Start applying.** In a new folder, start Claude Code and run two commands:
+
+```
+mkdir ~/job-search && cd ~/job-search && claude
+```
 
 1. `/jobpilot:start`: give it your resume and confirm a few answers.
 2. `/jobpilot:apply-job`: it fills in the form. Say **yes** to send or **no** to change something.
 
 More: `/jobpilot:batch` (several jobs, one review) and `/jobpilot:status` (what's due; `status page` builds a tracker page).
+
+<details>
+<summary><b>Optional:</b> tracker page (Python) and tailored LaTeX resumes</summary>
+
+Skip both if unsure. A PDF resume works without them.
+
+**Tracker page** needs Python 3: macOS `brew install python`, Debian/Ubuntu `sudo apt install -y python3`, Windows `winget install Python.Python.3.12`.
+
+**LaTeX** is only for `.tex` resumes (macOS/Linux; on Windows use WSL). Paste, then open a new terminal and paste the second line:
+
+```
+curl -sL "https://tinytex.yihui.org/install-bin-unix.sh" | sh
+tlmgr install psnfss enumitem titlesec needspace microtype
+```
+
+Linux first needs `sudo apt install -y perl xz-utils`. Check with `pdflatex --version`.
+</details>
 
 ## Safety
 
