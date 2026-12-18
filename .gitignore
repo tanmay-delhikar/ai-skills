@@ -1,0 +1,13 @@
+# Personal data: never commit
+/jobpilot/
+/applications/
+/output/
+/artifacts/
+/ref/
+**/answer-bank.md
+!plugins/jobpilot/templates/answer-bank.md
+config.yml
+!**/config.example.yml
+*.pdf
+.DS_Store
+.env*

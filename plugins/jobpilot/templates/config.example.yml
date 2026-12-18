@@ -1,0 +1,35 @@
+config_version: 2                  # used by /jobpilot:start to migrate older files
+# jobpilot configuration -> jobpilot/config.yml. Private: do not commit.
+
+search:
+  titles: ["Data Engineer", "Analytics Engineer"]
+  locations: ["Berlin, Germany"]
+  remote: true                      # include remote roles within that country
+  max_age_days: 7
+  seniority: ["mid", "senior"]
+  exclude_levels: ["lead", "principal", "head of", "intern"]
+  languages: ["English"]            # listing languages in scope
+
+boards: ["LinkedIn", "Indeed"]
+
+rules:
+  tailoring: ask                    # ask | never (never = always use the master resume)
+  salary: blank                     # blank | ask | bank (what to do with optional salary fields)
+  skip_below_score: 0               # 0 = off; e.g. 50 skips weak matches without asking
+
+resume:
+  mode: pdf                         # pdf | latex (latex = tailoring add-on, needs pdflatex)
+  pages: 2                          # latex mode: target page count
+
+cover_letter:
+  enabled: true
+  include: []                       # e.g. ["Open to relocating"]
+  exclude: ["salary", "notice period", "language levels", "admitted skill gaps"]
+
+batch:
+  max_per_session: 5                # hard cap on submissions per session; protects your accounts
+  gap_seconds: 180                  # minimum pause between submissions (random 0-60 s is added)
+
+follow_up_days: 14
+tracker_page: true                  # rebuild jobpilot/tracker.html after every application
+tracker_artifact: false             # true = also republish it as ONE private claude.ai artifact each time (uploads your application data to your account)

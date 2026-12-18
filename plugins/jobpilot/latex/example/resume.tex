@@ -1,0 +1,102 @@
+% Jane Doe - example master resume (fictional). Build: latex/build.sh. Tailoring: tailor.tex may \renewcommand \TargetLine and \SkillOrder.
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[left=0.65in,right=0.65in,top=0.55in,bottom=0.55in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+% ATS: plain-text ligatures and Unicode mapping so extracted text matches keywords
+\DisableLigatures{encoding = *, family = *}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\hypersetup{
+  pdftitle={Jane Doe - Data Engineer},
+  pdfauthor={Jane Doe},
+  pdfsubject={Resume - Data Engineering},
+  pdfkeywords={Data Engineering, Python, SQL, Airflow}
+}
+
+% Layout
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{10.5}{12.8}}
+\makeatother
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\interlinepenalty=10000  % keep each bullet on one page
+
+\titleformat{\section}{\large\bfseries}{}{0em}{\MakeUppercase}[\vspace{-7pt}\rule{\linewidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=2pt, parsep=0pt, label=\textbullet, beginpenalty=10000}
+
+\newcommand{\ca}{\textasciitilde}  % "~" that extracts as plain text
+
+% \job{Title}{Dates}{Company}{Location}; heading never separates from its first bullet
+\newcommand{\job}[4]{%
+  \needspace{4\baselineskip}%
+  {\bfseries #1} \hfill #2\\*
+  {\itshape #3} \hfill {\itshape #4}\par\nopagebreak\vspace{1pt}%
+}
+\newcommand{\jobgap}{\vspace{5pt}}
+
+% Per-application tailoring: latex/build.sh <folder> defines \TailorFile, whose
+% tailor.tex may \renewcommand \TargetLine and \SkillOrder. Defaults below.
+\newcommand{\TargetLine}{Targeting data engineering and analytics engineering roles.}
+\newcommand{\SkillData}{\item \textbf{Data Engineering:} ETL/ELT Pipelines, Apache Airflow, dbt, Data Modeling, Data Quality, Data Warehousing}
+\newcommand{\SkillLanguages}{\item \textbf{Programming Languages:} Python, SQL, Bash}
+\newcommand{\SkillCloud}{\item \textbf{Cloud Platforms:} Amazon Web Services (AWS: S3, Glue, Redshift), Snowflake}
+\newcommand{\SkillOrder}{\SkillData \SkillLanguages \SkillCloud}
+\ifdefined\TailorFile\input{\TailorFile}\fi
+
+\begin{document}
+\normalsize
+\raggedright
+
+\begin{center}
+  {\huge\bfseries Jane Doe}\\[5pt]
+  {\fontsize{11.5}{14}\selectfont\bfseries Data Engineering \textbar\ Analytics Engineering}\\[4pt]
+  Berlin, Germany \textbar\ +49 000 0000000 \textbar\
+  \href{mailto:jane.doe@example.com}{jane.doe@example.com}\\[1pt]
+  LinkedIn: \href{https://www.linkedin.com/in/jane-doe-example}{linkedin.com/in/jane-doe-example}
+\end{center}
+
+\section{Professional Summary}
+Data engineer with 5+ years building batch pipelines on AWS and Snowflake. Cut nightly load time by \ca40\% at Example Corp while supporting 20+ analysts. \TargetLine
+
+\section{Technical Skills}
+\begin{itemize}
+  \SkillOrder
+\end{itemize}
+
+\section{Professional Experience}
+
+\job{Data Engineer}{Jan 2021 \textendash\ Present}{Example Corp}{Berlin, Germany}
+\begin{itemize}
+  \item Cut nightly load time by \ca40\% by redesigning 30+ Airflow DAGs with incremental loads and partitioned Snowflake tables.
+  \item Raised dashboard data accuracy to 99\% by adding dbt tests and automated data-quality checks to every pipeline.
+\end{itemize}
+\jobgap
+
+\job{Junior Data Analyst}{Jun 2018 \textendash\ Dec 2020}{Sample GmbH}{Hamburg, Germany}
+\begin{itemize}
+  \item Saved \ca5 hours of manual reporting per week by automating weekly reports in Python and SQL.
+\end{itemize}
+
+\section{Education}
+{\bfseries B.Sc., Computer Science} \hfill Jun 2018\\
+{\itshape Example University} \hfill {\itshape Germany}
+
+\section{Languages}
+English: C1 \textbar\ German: Fluent
+
+\end{document}

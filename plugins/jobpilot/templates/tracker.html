@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jobpilot tracker</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--line:#e2e1dc;--card:#fff;--acc:#2f5fd0}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ececea;--mut:#9a9a94;--line:#2c2c29;--card:#1e1e1c;--acc:#7da2ff}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:24px;max-width:1200px;margin:auto}
+h1{font-size:20px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit}
+.chip.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+input[type=search]{width:100%;max-width:360px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+.due{background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:10px 14px;margin:12px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;cursor:pointer;white-space:nowrap}tr:last-child td{border-bottom:0}
+a{color:var(--acc)}.late{color:#c0392b;font-weight:600}.empty{padding:24px;color:var(--mut)}
+</style></head><body>
+<h1>Application tracker</h1><div class="sub" id="sub"></div>
+<div class="due" id="due" hidden></div>
+<div class="chips" id="chips"></div>
+<input type="search" id="q" placeholder="Search company, role, city">
+<table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table>
+<div class="empty" id="empty" hidden>No applications match.</div>
+<script>
+const ROWS = __ROWS__;
+const GENERATED = "__GENERATED__";
+const COLS=[["company","Company"],["role","Role"],["city","City"],["board","Board"],["score","Score"],["status","Status"],["applied","Applied"],["followUp","Follow up"],["link","Link"]];
+const ORDER=["Shortlisted","Evaluated","Tailored","Applied","Interview","Offer","Rejected","Withdrawn","Skipped"];
+let filter="All",sortKey="updated",desc=true,q="";
+const today=new Date().toISOString().slice(0,10);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+  document.getElementById("sub").textContent=ROWS.length+" applications, generated "+GENERATED+" from tracker.csv";
+  const counts={};ROWS.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
+  const chips=document.getElementById("chips");chips.innerHTML="";
+  ["All",...ORDER.filter(s=>counts[s])].forEach(s=>{
+    const b=document.createElement("button");b.className="chip"+(s===filter?" on":"");
+    b.textContent=s+" "+(s==="All"?ROWS.length:counts[s]);b.onclick=()=>{filter=s;render()};chips.appendChild(b)});
+  const due=ROWS.filter(r=>r.status==="Applied"&&r.followUp&&r.followUp<=today);
+  const d=document.getElementById("due");d.hidden=!due.length;
+  d.innerHTML="<b>Follow-up due:</b> "+due.map(r=>esc(r.company)+" ("+esc(r.role)+", due "+esc(r.followUp)+")").join("; ");
+  document.getElementById("head").innerHTML=COLS.map(([k,l])=>'<th data-k="'+k+'">'+l+(sortKey===k?(desc?" ▼":" ▲"):"")+"</th>").join("");
+  document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;desc=sortKey===k?!desc:false;sortKey=k;render()});
+  let rows=ROWS.filter(r=>(filter==="All"||r.status===filter)&&(!q||(r.company+" "+r.role+" "+r.city).toLowerCase().includes(q)));
+  rows.sort((a,b)=>{const x=a[sortKey]||"",y=b[sortKey]||"";const n=!isNaN(x)&&!isNaN(y)&&x!==""&&y!=="";const c=n?x-y:String(x).localeCompare(String(y));return desc?-c:c});
+  document.getElementById("body").innerHTML=rows.map(r=>"<tr>"+COLS.map(([k])=>{
+    let v=r[k]||"";
+    if(k==="link")return "<td>"+(/^https?:\/\//.test(v)?'<a href="'+esc(v)+'" target="_blank" rel="noopener">open</a>':"")+"</td>";
+    const late=k==="followUp"&&r.status==="Applied"&&v&&v<=today;
+    return "<td"+(late?' class="late"':"")+">"+esc(v)+"</td>"}).join("")+"</tr>").join("");
+  document.getElementById("empty").hidden=rows.length>0;
+}
+document.getElementById("q").oninput=e=>{q=e.target.value.toLowerCase();render()};
+render();
+</script></body></html>
