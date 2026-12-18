@@ -24,14 +24,16 @@ You give it your resume once. It finds jobs on the sites you choose, fills in th
 
 *The demos above are illustrations with made-up sample data (a fictional "Jane Doe" and fictional companies; the form is a mock page, `docs/media/sample-form.html`). No real personal details appear.*
 
-### What you need
+## Get started
+
+### Step 1. What you need
 - A computer with [Claude Code](https://claude.com/claude-code) (needs a paid Claude plan). The plugin only works in Claude Code on your own computer, not in the Claude website or cloud sessions.
 - Google Chrome with the [Claude in Chrome](https://claude.com/claude-in-chrome) extension, signed in to the job sites you want to use. jobpilot never types your passwords.
 - Git (used to download the plugin). Check with `git --version`.
 
 Optional: Python 3 (for the tracker page) and LaTeX (only if your resume is a `.tex` file). Skip both if unsure.
 
-### Install
+### Step 2. Install
 Run these two lines in your terminal, then start a **new** Claude Code session:
 
 ```
@@ -41,13 +43,15 @@ claude plugin install jobpilot@tanmay-skills
 
 Typing `/jobpilot:` should now list the commands. To update later: `claude plugin marketplace update tanmay-skills`, then `claude plugin update jobpilot@tanmay-skills`.
 
-### Your first application
+### Step 3. Your first application
 1. Make a folder for your job search and start Claude Code in it: `mkdir ~/job-search && cd ~/job-search && claude`
 2. Run `/jobpilot:start` and give it your resume. It fills in your details for you to confirm and asks a few extra questions.
 3. Run `/jobpilot:apply-job`. Pick one of the five jobs it shows. It fills in the form.
 4. At the final review, read the answers (guesses are flagged). Say **yes** to send, or **no** and what to change.
 
 Try one application first. When it feels right, `/jobpilot:batch` does several at once.
+
+## Using jobpilot
 
 ### Commands
 
@@ -58,6 +62,8 @@ Try one application first. When it feels right, `/jobpilot:batch` does several a
 | `/jobpilot:batch` | Apply to several jobs, with one review at the end. |
 | `/jobpilot:status` | See what is pending or due. `status page` builds the tracker page. |
 
+## Good to know
+
 ### Safety
 - It **never sends** an application without your yes.
 - It **never** creates accounts, types passwords or enters verification codes.
@@ -66,6 +72,8 @@ Try one application first. When it feels right, `/jobpilot:batch` does several a
 
 ### Your data
 Everything personal stays on your computer, in a `jobpilot/` folder inside your job-search folder. Never share that folder. If you keep the job-search folder in git, add `jobpilot/` to `.gitignore`. The tracker is a file called `tracker.csv`, plus an optional `tracker.html` page. Settings live in `config.yml` ([example](plugins/jobpilot/templates/config.example.yml)).
+
+## Help
 
 ### Troubleshooting
 
