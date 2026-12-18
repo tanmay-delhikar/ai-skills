@@ -73,7 +73,7 @@ APPLY = [
  ("line", "  \"Years of SQL?\" -> 4   (guess: please check)", ORG, 700),
  ("line", "Submit this application? (yes / no)", YEL, 900),
  ("type", "yes", FG, 500),
- ("line", "Submitted. Saved to your tracker. I'll remind you to follow up in 7 days.", GRN, 900),
+ ("line", "Submitted. Saved to your tracker. I'll remind you to follow up in 14 days.", GRN, 900),
 ]
 if __name__ == "__main__":
     build(START, "jobpilot: first-time setup (sample data)", os.path.join(HERE, "setup.gif"))
