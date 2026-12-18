@@ -14,11 +14,15 @@ You give it your resume once. It finds jobs on the sites you choose, fills in th
 
 ![Applying to a job](docs/media/apply.gif)
 
+**Filling in a form** (it fills each field from your saved answers, flags guesses in orange, and waits for your yes):
+
+![jobpilot filling an application form](docs/media/fill-form.gif)
+
 **Keeping track** (a simple page lists every application and when to follow up):
 
 ![The tracker page](docs/media/tracker.png)
 
-*The demos above are illustrations with made-up sample data (a fictional "Jane Doe" and fictional companies). No real personal details appear.*
+*The demos above are illustrations with made-up sample data (a fictional "Jane Doe" and fictional companies; the form is a mock page, `docs/media/sample-form.html`). No real personal details appear.*
 
 ### What you need
 - A computer with [Claude Code](https://claude.com/claude-code) (needs a paid Claude plan). The plugin only works in Claude Code on your own computer, not in the Claude website or cloud sessions.
